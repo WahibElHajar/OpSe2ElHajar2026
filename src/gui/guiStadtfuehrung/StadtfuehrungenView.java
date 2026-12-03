@@ -1,4 +1,4 @@
-package gui;
+package gui.guiStadtfuehrung;
 
 import business.*;
 import javafx.event.ActionEvent;
@@ -17,11 +17,12 @@ import javafx.scene.layout.Pane;
 import javafx.scene.text.Font;
 import javafx.stage.Stage;
 import ownUtil.MeldungsfensterAnzeiger;
+import ownUtil.ObserverWahibElHajar;
 
-public class StadtfuehrungenView {
+public class StadtfuehrungenView implements ObserverWahibElHajar{
 	
 	private StadtfuehrungenControl stControl;
-	private StadtfuehrungeModel stModel;
+	private StadtfuehrungenModel stModel;
 	
 	private Pane pane     					= new  Pane();
     private Label lblEingabe    	 		= new Label("Eingabe");
@@ -45,7 +46,7 @@ public class StadtfuehrungenView {
     private MenuItem mnItmTxtImport 		= new MenuItem("txt-Import");
     private MenuItem mnItmCsvExport 		= new MenuItem("csv-Export");    
 	
-	public StadtfuehrungenView(Stage primaryStage,StadtfuehrungenControl stControl, StadtfuehrungeModel stModel) {
+	public StadtfuehrungenView(Stage primaryStage,StadtfuehrungenControl stControl, StadtfuehrungenModel stModel) {
 		this.stControl = stControl;
 		this.stModel = stModel;
 		
@@ -55,6 +56,8 @@ public class StadtfuehrungenView {
     	primaryStage.show();
     	this.initKomponenten();
 		this.initListener();
+		
+		this.stModel.addObserverWahibElHajar(this);
 	}
 	
 	 private void initKomponenten(){
@@ -178,5 +181,10 @@ public class StadtfuehrungenView {
 	       	new MeldungsfensterAnzeiger(AlertType.ERROR,
 	        	"Fehler", meldung).zeigeMeldungsfensterAn();
 	    }
+
+		@Override
+		public void update() {
+			zeigeStadtfuehrungenAn();
+		}
 
 }

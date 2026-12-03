@@ -1,17 +1,17 @@
-package gui;
+package gui.guiStadtfuehrung;
 
 import java.io.IOException;
 
 import business.Stadtfuehrung;
-import business.StadtfuehrungeModel;
+import business.StadtfuehrungenModel;
 import javafx.stage.Stage;
 
 public class StadtfuehrungenControl {
 	
-	private StadtfuehrungeModel stModel;
+	private StadtfuehrungenModel stModel;
 	private StadtfuehrungenView stView;
 	public StadtfuehrungenControl (Stage primaryStage) {
-		this.stModel = new StadtfuehrungeModel();
+		this.stModel = StadtfuehrungenModel.getInstance();
 		this.stView = new StadtfuehrungenView(primaryStage, this, this.stModel);
 	}
 	
