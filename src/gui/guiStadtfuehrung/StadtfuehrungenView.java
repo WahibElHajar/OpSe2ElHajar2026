@@ -154,18 +154,16 @@ public class StadtfuehrungenView implements ObserverWahibElHajar{
 			    	stControl.leseAusDatei("txt");
 			    }
 	    	});
-		    mnItmCsvExport.setOnAction(new EventHandler<ActionEvent>() {
-				@Override
-				public void handle(ActionEvent e) {
-					stControl.schreibeStadtfuehrungenInCsvDatei();
-				}	
-		    });
+		    mnItmCsvExport.setOnAction(e -> stControl.schreibeStadtfuehrungenInCsvDatei());
 	    }
 	   
 	   private void zeigeStadtfuehrungenAn(){
-	    	if(this.stModel.getStadtfuehrung()!= null){
-	    		txtAnzeige.setText(
-	    			this.stModel.getStadtfuehrung().gibStadtfuehrungZurueck(' '));
+	    	if(this.stModel.getStadtfuehrung().size() > 0){
+	    		StringBuffer sb = new StringBuffer();
+	    		for(Stadtfuehrung stadtfuehrung : this.stModel.getStadtfuehrung() )
+	    			sb.append(stadtfuehrung.gibStadtfuehrungZurueck(' '));
+	    			
+	    		txtAnzeige.setText(sb.toString());
 	    	}
 	    	else{
 	    		zeigeInformationsfensterAn("Bisher wurde keine Stadtfuehrung aufgenommen!");

@@ -1,5 +1,6 @@
 package gui.guiStadttourismus;
    
+import business.Stadtfuehrung;
 import business.StadtfuehrungenModel;
 import javafx.event.*;
 import javafx.scene.Scene;
@@ -72,11 +73,13 @@ public class StadttourismusView implements ObserverWahibElHajar {
     }
    
     public void zeigeStadtfuehrungenAn(){
-    		if(stadtfuehrungenModel.getStadtfuehrung() != null){
-    			txtAnzeigeStadtfuehrungen.setText(
-    				stadtfuehrungenModel.getStadtfuehrung()
- 				.gibStadtfuehrungZurueck(' '));
-    		}
+    	if(this.stadtfuehrungenModel.getStadtfuehrung().size() > 0){
+    		StringBuffer sb = new StringBuffer();
+    		for(Stadtfuehrung stadtfuehrung : this.stadtfuehrungenModel.getStadtfuehrung() )
+    			sb.append(stadtfuehrung.gibStadtfuehrungZurueck(' '));
+    			
+    		txtAnzeigeStadtfuehrungen.setText(sb.toString());
+    	}
     		else{
     			zeigeInformationsfensterAn(
  				"Bisher wurde keine Stadtführung aufgenommen!");

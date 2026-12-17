@@ -17,7 +17,7 @@ public class StadtfuehrungenControl {
 	
 	public void nehmeStadtfuehrungAuf(String titel, String identnummer, String beschreibung, String start, String daten){
     	try{ 
-    		this.stModel.setStadtfuehrung(new Stadtfuehrung(
+    		this.stModel.addStadtfuehrung(new Stadtfuehrung(
     			titel, 
    	            Integer.parseInt(identnummer),
    	            beschreibung,

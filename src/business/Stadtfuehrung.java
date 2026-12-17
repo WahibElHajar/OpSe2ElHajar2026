@@ -9,7 +9,9 @@ public class Stadtfuehrung {
     private String[] daten;
     
     public Stadtfuehrung(String titel, int identnummer, String kurzbeschreibung,
-       	float startuhrzeit, String[] daten){
+       	float startuhrzeit, String[] daten) {
+    	if(daten == null)
+            throw new IllegalArgumentException();
     	this.titel = titel;
       	this.identnummer = identnummer;
        	this.kurzbeschreibung = kurzbeschreibung;

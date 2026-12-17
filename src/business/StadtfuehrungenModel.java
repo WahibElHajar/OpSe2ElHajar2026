@@ -2,6 +2,7 @@ package business;
 
 import java.io.BufferedWriter;
 import java.io.FileWriter;
+import java.util.ArrayList;
 import java.util.Vector;
 
 import fabrikMethode.*;
@@ -10,7 +11,7 @@ import ownUtil.ObserverWahibElHajar;
 
 public class StadtfuehrungenModel implements ObservableWahibElHajar {
 	
-	 private Stadtfuehrung stadtfuehrung;
+	 private ArrayList<Stadtfuehrung> stadtfuehrung = new ArrayList<>();
 	 private ReaderCreatorElHajar creator;
 	 private ReaderProductElHajar product;
 	 
@@ -21,19 +22,19 @@ public class StadtfuehrungenModel implements ObservableWahibElHajar {
 	 }
 	 
 	 public static StadtfuehrungenModel getInstance() {
-		 
+
 		 if(stadtfuehrungenModel == null)
 			 stadtfuehrungenModel = new StadtfuehrungenModel();
 		 
 		 return stadtfuehrungenModel;
 	 }
 
-	 public Stadtfuehrung getStadtfuehrung() {
+	 public ArrayList<Stadtfuehrung> getStadtfuehrung() {
 		 return stadtfuehrung;
 	 }
 
-	 public void setStadtfuehrung(Stadtfuehrung stadtfuehrung) {
-		 this.stadtfuehrung = stadtfuehrung;
+	 public void addStadtfuehrung(Stadtfuehrung stadtfuehrung) {
+		 this.stadtfuehrung.add(stadtfuehrung);
 		 notifyObserverWahibElHajar();
 	 }
 	 
@@ -43,11 +44,11 @@ public class StadtfuehrungenModel implements ObservableWahibElHajar {
 		 product = creator.factoryMethod(typ);
 		 
 		 String[] zeile = product.leseAusDatei();
-		 this.stadtfuehrung = new Stadtfuehrung(zeile[0], 
+		 this.stadtfuehrung.add(new Stadtfuehrung(zeile[0], 
 			 Integer.parseInt(zeile[1]), 
 			 zeile[2], 
 			 Float.parseFloat(zeile[3]), 
-			 zeile[4].split("_"));
+			 zeile[4].split("_")));
 			 product.schliesseDatei();
 			 
 		notifyObserverWahibElHajar();
@@ -55,10 +56,11 @@ public class StadtfuehrungenModel implements ObservableWahibElHajar {
 	 
 	 public void schreibeStadtfuehrungenInCsvDatei() throws Exception {
 				
-		 BufferedWriter aus 
-		 = new BufferedWriter(new FileWriter("StadtfuehrungenAusgabe.csv", true));
-				aus.write(stadtfuehrung.gibStadtfuehrungZurueck(';'));
-				aus.close();
+		BufferedWriter aus = new BufferedWriter(new FileWriter("StadtfuehrungenAusgabe.csv", true));
+		for(Stadtfuehrung stadtfuehrung : this.stadtfuehrung)		
+			aus.write(stadtfuehrung.gibStadtfuehrungZurueck(';'));
+		
+		aus.close();
 	}
 
 	 @Override
